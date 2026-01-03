@@ -210,7 +210,11 @@ class VideoHandler {
      * Show error message
      */
     showError(message) {
-        alert(message);
+        if (window.toast) {
+            window.toast.error(message);
+        } else {
+            alert(message);
+        }
         console.error(message);
     }
     

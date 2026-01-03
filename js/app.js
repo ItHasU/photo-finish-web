@@ -74,7 +74,11 @@ class PhotoFinishApp {
      */
     async startGeneration() {
         if (!this.photoFinishGenerator) {
-            alert('Please load a video first');
+            if (window.toast) {
+                window.toast.warning('Please load a video first');
+            } else {
+                alert('Please load a video first');
+            }
             return;
         }
         
@@ -143,6 +147,9 @@ class PhotoFinishApp {
         });
         
         // Show success message
+        if (window.toast) {
+            window.toast.success('Photo-finish generation complete!');
+        }
         console.log('Photo-finish generation complete!');
     }
     
@@ -151,7 +158,11 @@ class PhotoFinishApp {
      */
     onGenerationError(error) {
         console.error('Generation error:', error);
-        alert(`Error generating photo-finish: ${error.message}`);
+        if (window.toast) {
+            window.toast.error(`Error generating photo-finish: ${error.message}`);
+        } else {
+            alert(`Error generating photo-finish: ${error.message}`);
+        }
         
         // Reset UI
         this.uiController.hideProgress();
@@ -194,7 +205,11 @@ class PhotoFinishApp {
      */
     downloadResult() {
         if (!this.photoFinishGenerator) {
-            alert('No result to download');
+            if (window.toast) {
+                window.toast.warning('No result to download');
+            } else {
+                alert('No result to download');
+            }
             return;
         }
         
@@ -212,10 +227,17 @@ class PhotoFinishApp {
             link.click();
             document.body.removeChild(link);
             
+            if (window.toast) {
+                window.toast.success('Photo-finish image downloaded successfully');
+            }
             console.log('Photo-finish image downloaded successfully');
         } catch (error) {
             console.error('Error downloading image:', error);
-            alert(`Error downloading image: ${error.message}`);
+            if (window.toast) {
+                window.toast.error(`Error downloading image: ${error.message}`);
+            } else {
+                alert(`Error downloading image: ${error.message}`);
+            }
         }
     }
 }
