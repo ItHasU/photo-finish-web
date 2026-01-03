@@ -49,9 +49,22 @@ Photo-finish photography is traditionally used in racing to determine the exact 
 
 ### Quick Start
 
+**Option 1: Direct File Access**
 1. Clone or download this repository
 2. Open `index.html` in a modern web browser
 3. That's it! No build process or dependencies required.
+
+**Option 2: Local Server (Recommended for Phone Access)**
+1. Clone or download this repository
+2. Run the built-in HTTP server:
+   ```bash
+   node server.js [port]
+   ```
+   Default port is 8080 if not specified.
+3. The server will display URLs you can use to access the app:
+   - From your computer: `http://localhost:8080`
+   - From your phone: `http://[your-ip]:8080` (shown in the terminal)
+4. Make sure your phone and computer are on the same WiFi network
 
 ### Usage Instructions
 
